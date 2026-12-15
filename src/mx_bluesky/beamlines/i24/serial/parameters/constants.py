@@ -3,8 +3,8 @@ from os import environ
 from pathlib import Path
 
 from mx_bluesky.beamlines.i24.beam_center import (
+    EIGER_BEAM_CENTER_LUT,
     JUNGFRAU_BEAM_CENTER_LUT,
-    LUT_FILES_PATH,
 )
 from mx_bluesky.beamlines.i24.serial.log import _read_visit_directory_from_file
 
@@ -20,7 +20,7 @@ class DetectorName(StrEnum):
 
 
 BEAM_CENTER_LUT_FILES = {
-    DetectorName.EIGER: LUT_FILES_PATH / "DetDistToBeamXYConverterE9M.txt",
+    DetectorName.EIGER: EIGER_BEAM_CENTER_LUT,
     DetectorName.JUNGFRAU: JUNGFRAU_BEAM_CENTER_LUT,
 }
 

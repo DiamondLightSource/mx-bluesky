@@ -1,15 +1,16 @@
 from pathlib import Path
 
 import bluesky.plan_stubs as bps
+from dodal.common.beamlines.beamline_utils import get_config_client
 from dodal.devices.beamlines.i24.aperture import Aperture, AperturePositions
 from dodal.devices.beamlines.i24.beam_center import DetectorBeamCenter
 from dodal.devices.beamlines.i24.beamstop import Beamstop, BeamstopPositions
 from dodal.devices.beamlines.i24.dcm import DCM
 from dodal.devices.beamlines.i24.dual_backlight import BacklightPositions, DualBacklight
+from dodal.devices.detector import DetectorDistanceToBeamXYConverter
 from dodal.devices.detector.det_dim_constants import DetectorSizeConstants
 from dodal.devices.motors import YZStage
 
-from mx_bluesky.beamlines.i24.beam_center import beam_center_mm_from_lut
 from mx_bluesky.beamlines.i24.serial.log import SSX_LOGGER
 from mx_bluesky.beamlines.i24.serial.setup_beamline import pv
 from mx_bluesky.beamlines.i24.serial.setup_beamline.ca import caget, caput
@@ -23,16 +24,16 @@ def compute_beam_center_position_from_lut(
     """Calculate the beam center position, in pixels, for the detector distance \
     using the values in the lookup table for the conversion.
     """
-    beam_x_mm, beam_y_mm = beam_center_mm_from_lut(lut_path, detector_distance_mm)
-    beam_x = (
-        beam_x_mm
-        * det_size_constants.det_size_pixels.width
-        / det_size_constants.det_dimension.width
+    converter = DetectorDistanceToBeamXYConverter(str(lut_path), get_config_client())
+    beam_x = converter.get_beam_x_pixels(
+        detector_distance_mm,
+        det_size_constants.det_size_pixels.width,
+        det_size_constants.det_dimension.width,
     )
-    beam_y = (
-        beam_y_mm
-        * det_size_constants.det_size_pixels.height
-        / det_size_constants.det_dimension.height
+    beam_y = converter.get_beam_y_pixels(
+        detector_distance_mm,
+        det_size_constants.det_size_pixels.height,
+        det_size_constants.det_dimension.height,
     )
 
     return beam_x, beam_y
