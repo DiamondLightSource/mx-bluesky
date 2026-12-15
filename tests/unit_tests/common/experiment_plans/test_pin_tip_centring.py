@@ -92,11 +92,11 @@ async def test_given_no_tip_found_but_will_be_found_when_get_tip_into_view_then_
 ):
     set_mock_value(mock_pin_tip.validity_timeout, 0.015)
 
-    def set_pin_tip_when_x_moved(f, *args, **kwargs):
+    async def set_pin_tip_when_x_moved(f, *args, **kwargs):
         mock_pin_tip._get_tip_and_edge_data.return_value = SampleLocation(  # type: ignore
             100, 200, *FAKE_EDGE_ARRAYS
         )
-        return f(*args, **kwargs)
+        return await f(*args, **kwargs)
 
     x_user_setpoint = get_mock_put(smargon_with_limits.x.user_setpoint)
     x_user_setpoint.side_effect = partial(
@@ -132,7 +132,7 @@ async def test_tip_found_only_after_all_iterations_exhausted_in_the_same_directi
 
     iterations = 0
 
-    def set_pin_tip_when_x_moved(f, *args, **kwargs):
+    async def set_pin_tip_when_x_moved(f, *args, **kwargs):
         nonlocal iterations
         iterations += 1
         location = returned_location
@@ -143,7 +143,7 @@ async def test_tip_found_only_after_all_iterations_exhausted_in_the_same_directi
             location[0], location[1], *FAKE_EDGE_ARRAYS
         )
 
-        return f(*args, **kwargs)
+        return await f(*args, **kwargs)
 
     x_user_setpoint = get_mock_put(smargon_with_limits.x.user_setpoint)
     x_user_setpoint.side_effect = partial(
@@ -174,11 +174,11 @@ async def test_given_tip_at_zero_but_will_be_found_when_get_tip_into_view_then_s
     )
     set_mock_value(mock_pin_tip.validity_timeout, 0.15)
 
-    def set_pin_tip_when_x_moved(f, *args, **kwargs):
+    async def set_pin_tip_when_x_moved(f, *args, **kwargs):
         mock_pin_tip._get_tip_and_edge_data.return_value = SampleLocation(  # type: ignore
             100, 200, *FAKE_EDGE_ARRAYS
         )
-        return f(*args, **kwargs)
+        return await f(*args, **kwargs)
 
     x_user_setpoint = get_mock_put(smargon_with_limits.x.user_setpoint)
     x_user_setpoint.side_effect = partial(

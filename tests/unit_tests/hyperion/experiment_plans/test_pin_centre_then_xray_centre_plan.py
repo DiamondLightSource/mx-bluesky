@@ -390,9 +390,15 @@ def test_pin_centre_then_gridscan_plan_stages_and_unstages_zocalo_and_gets_resul
     mock_fetch_results_and_move.assert_called_once()
 
 
+def _fake_pin_tip_centre_plan(*_) -> MsgGenerator:
+    # The real plan waits for the OAV setup moves started earlier by
+    # pin_centre_then_gridscan_plan, and the rest of the plan relies on that
+    yield from bps.wait(CONST.WAIT.READY_FOR_OAV)
+
+
 @patch(
     "mx_bluesky.hyperion.experiment_plans.pin_centre_then_gridscan_plan.pin_tip_centre_plan",
-    new=MagicMock(),
+    new=_fake_pin_tip_centre_plan,
 )
 @patch(
     "mx_bluesky.common.experiment_plans.common_grid_detect_then_xray_centre_plan.grid_detection_plan",
