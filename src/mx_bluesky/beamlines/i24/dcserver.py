@@ -11,11 +11,11 @@ from __future__ import annotations
 import functools
 import json
 import logging
-import math
 import os
 from typing import Any
 
 import requests
+from dodal.devices.detector.det_resolution import resolution_for_centred_beam
 
 from mx_bluesky.common.utils.log import LOGGER
 
@@ -91,10 +91,12 @@ def get_auth_header() -> dict[str, str]:
 def resolution_at_detector_edge(
     width_mm: float, distance: float, wavelength: float
 ) -> float:
-    """The inscribed resolution, in Å, for a detector of this width, in mm."""
-    return round(
-        wavelength / (2 * math.sin(math.atan(width_mm / (2 * distance)) / 2)), 2
-    )
+    """The inscribed resolution, in Å, for a detector of this width, in mm.
+
+    Rounded to 2 decimal places for ISPyB. Assumes the beam is at the centre of the
+    detector.
+    """
+    return round(resolution_for_centred_beam(width_mm, wavelength, distance), 2)
 
 
 def _log_request(method: str, path: str, data: dict[str, Any]) -> None:
