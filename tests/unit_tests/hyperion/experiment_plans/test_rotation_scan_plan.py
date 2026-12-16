@@ -414,9 +414,7 @@ async def test_rotation_plan_smargon_doesnt_move_xyz_if_not_given_in_params(
     "mx_bluesky.hyperion.experiment_plans.rotation_scan_plan._cleanup_plan",
     autospec=True,
 )
-@patch("bluesky.plan_stubs.wait", autospec=True)
 def test_cleanup_happens(
-    bps_wait: MagicMock,
     cleanup_plan: MagicMock,
     run_engine: RunEngine,
     test_rotation_params: RotationScan,
@@ -969,12 +967,9 @@ def test_rotation_scan_correctly_triggers_ispyb_callback(
 ):
     mock_ispyb_callback = RotationISPyBCallback()
     run_engine.subscribe(mock_ispyb_callback)
-    with (
-        patch("bluesky.plan_stubs.wait", autospec=True),
-        patch(
-            "bluesky.preprocessors.__read_and_stash_a_motor",
-            fake_read,
-        ),
+    with patch(
+        "bluesky.preprocessors.__read_and_stash_a_motor",
+        fake_read,
     ):
         run_engine(
             rotation_scan_internal(
@@ -1008,12 +1003,9 @@ def test_rotation_scan_correctly_triggers_zocalo_callback(
         data_collection_ids=(0, 1)
     )
     run_engine.subscribe(mock_ispyb_callback)
-    with (
-        patch("bluesky.plan_stubs.wait", autospec=True),
-        patch(
-            "bluesky.preprocessors.__read_and_stash_a_motor",
-            fake_read,
-        ),
+    with patch(
+        "bluesky.preprocessors.__read_and_stash_a_motor",
+        fake_read,
     ):
         run_engine(
             rotation_scan_internal(

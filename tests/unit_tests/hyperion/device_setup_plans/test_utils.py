@@ -3,7 +3,7 @@ from unittest.mock import MagicMock
 import pytest
 from bluesky import plan_stubs as bps
 from dodal.beamlines import i03
-from ophyd_async.core import get_mock_put, set_mock_attr
+from ophyd_async.core import set_mock_attr
 
 from mx_bluesky.common.device_setup_plans.utils import (
     start_preparing_data_collection_then_do_plan,
@@ -72,6 +72,10 @@ def test_given_detector_move_fails_then_eiger_disarmed_and_correct_exception_ret
     beamstop_phase1, mock_eiger, detector_motion, null_plan, run_engine
 ):
     set_mock_attr(detector_motion.shutter, "set", MagicMock(side_effect=MyTestError))
+    # Spy on the z move rather than checking its setpoint was written: when the plan
+    # fails the RunEngine stops the devices it moved, which may cancel the z move
+    # before the setpoint is written.
+    set_mock_attr(detector_motion.z, "set", MagicMock(wraps=detector_motion.z.set))
 
     with pytest.raises(MyTestError):
         run_engine(
@@ -80,10 +84,5 @@ def test_given_detector_move_fails_then_eiger_disarmed_and_correct_exception_ret
             )
         )
     mock_eiger.async_stage.assert_called_once()
-
-    def wait_for_set():
-        yield from bps.wait(group="ready_for_data_collection")
-
-    run_engine(wait_for_set())
-    get_mock_put(detector_motion.z.user_setpoint).assert_called_once()
+    detector_motion.z.set.assert_called_once_with(100)  # type: ignore
     mock_eiger.disarm_detector.assert_called_once()
