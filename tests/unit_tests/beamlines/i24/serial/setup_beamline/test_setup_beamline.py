@@ -39,19 +39,27 @@ async def test_move_detector_stage_to_position_plan(
     assert await detector_stage.z.user_setpoint.get_value() == det_dist
 
 
-def test_compute_beam_center_position_from_lut(dummy_params_ex):
-    lut_path = TEST_LUT[dummy_params_ex.detector_name]
-
-    expected_beam_x = 1597.06
-    expected_beam_y = 1693.33
-
+@pytest.mark.parametrize(
+    "detector_distance_mm, expected_beam_x, expected_beam_y",
+    [
+        # Inside the table (200 to 1500 mm): interpolated
+        (850, 1594.533, 1692.667),
+        # Outside the table: extrapolated along the line through its end points,
+        # not clamped to the nearest end (which would be 1597.067, 1693.333 at 100)
+        (100, 1597.456, 1693.436),
+        (2000, 1590.051, 1691.487),
+    ],
+)
+def test_compute_beam_center_position_from_lut(
+    dummy_params_ex, detector_distance_mm, expected_beam_x, expected_beam_y
+):
     beam_center_pos = setup_beamline.compute_beam_center_position_from_lut(
-        lut_path,
-        dummy_params_ex.detector_distance_mm,
+        TEST_LUT[dummy_params_ex.detector_name],
+        detector_distance_mm,
         dummy_params_ex.detector_size_constants,
     )
-    assert beam_center_pos[0] == pytest.approx(expected_beam_x, 1e-2)
-    assert beam_center_pos[1] == pytest.approx(expected_beam_y, 1e-2)
+    assert beam_center_pos[0] == pytest.approx(expected_beam_x, abs=1e-3)
+    assert beam_center_pos[1] == pytest.approx(expected_beam_y, abs=1e-3)
 
 
 async def test_set_detector_beam_center_plan(
@@ -71,8 +79,8 @@ async def test_set_detector_beam_center_plan(
         )
     )
 
-    assert await eiger_beam_center.beam_x.get_value() == pytest.approx(1597.06, 1e-2)
-    assert await eiger_beam_center.beam_y.get_value() == pytest.approx(1693.33, 1e-2)
+    assert await eiger_beam_center.beam_x.get_value() == beam_center_pos[0]
+    assert await eiger_beam_center.beam_y.get_value() == beam_center_pos[1]
 
 
 @patch("mx_bluesky.beamlines.i24.serial.setup_beamline.setup_beamline.caput")
