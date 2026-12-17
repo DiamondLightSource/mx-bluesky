@@ -812,8 +812,8 @@ wheels = [
 
 [[package]]
 name = "dls-dodal"
-version = "3.1.2.dev8+g685e3ba56"
-source = { git = "https://github.com/DiamondLightSource/dodal?rev=main#685e3ba56525e9d9eaf93cf1d7d7dc8abf3e2b7b" }
+version = "3.1.2.dev10+gbe1916169"
+source = { git = "https://github.com/DiamondLightSource/dodal?rev=main#be19161690d7716386f0afdbe8e4fe3808c30c5f" }
 dependencies = [
     { name = "aiofiles" },
     { name = "aiohttp" },
