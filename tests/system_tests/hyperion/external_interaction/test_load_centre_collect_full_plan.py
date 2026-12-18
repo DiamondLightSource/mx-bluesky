@@ -283,7 +283,7 @@ ROTATION_DC_2_EXPECTED_VALUES = ROTATION_DC_EXPECTED_VALUES | {
 @pytest.fixture
 def composite_with_no_diffraction(
     load_centre_collect_composite: LoadCentreCollectComposite,
-) -> Generator[LoadCentreCollectComposite, Any, None]:
+) -> Generator[LoadCentreCollectComposite, Any]:
     zocalo = load_centre_collect_composite.zocalo
 
     @AsyncStatus.wrap

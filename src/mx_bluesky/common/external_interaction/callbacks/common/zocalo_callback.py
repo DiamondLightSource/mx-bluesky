@@ -16,7 +16,7 @@ if TYPE_CHECKING:
     from event_model.documents import Event, EventDescriptor, RunStart, RunStop
 
 
-ZocaloInfoGenerator = Generator[list[ZocaloStartInfo], dict, None]
+ZocaloInfoGenerator = Generator[list[ZocaloStartInfo], dict]
 
 
 class ZocaloCallback(CallbackBase):

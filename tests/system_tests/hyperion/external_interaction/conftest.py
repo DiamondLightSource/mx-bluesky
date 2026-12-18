@@ -224,7 +224,7 @@ async def zocalo_for_fake_zocalo(zocalo_env) -> ZocaloResults:
 
 
 @pytest.fixture
-def zocalo_for_system_test() -> Generator[ZocaloResults, None, None]:
+def zocalo_for_system_test() -> Generator[ZocaloResults]:
     zocalo = i03.zocalo.build(connect_immediately=True, mock=True)
     zocalo.timeout_s = 10
     old_zocalo_trigger = zocalo.trigger

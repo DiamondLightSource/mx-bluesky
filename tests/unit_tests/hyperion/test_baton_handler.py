@@ -75,7 +75,10 @@ def patch_setup_devices(request):
 
     def patched_setup_devices(context: BlueskyContext, dev_mode: bool):
         if isinstance(context.run_engine, MagicMock):
-            # We are using the sim run engine, device state doesn't matter
+            # We are using the sim run engine, device state doesn't matter. Unregister
+            # first, as the real clear_all_device_caches does, since blueapi rejects
+            # registering a new device under a name that's already in use
+            context.unregister_all_devices()
             setup_devices(context, True)
         else:
             try:
@@ -180,6 +183,8 @@ def bluesky_context_with_sim_run_engine(sim_run_engine: RunEngineSimulator):
         return sim_run_engine.return_value
 
     faked_run_engine = MagicMock(spec=RunEngine, side_effect=run_plan_in_sim)  # type: ignore
+    # BlueskyContext records its version in the RunEngine's metadata
+    faked_run_engine.md = {}
 
     with (
         patch.dict(os.environ, {"BEAMLINE": "i03"}),

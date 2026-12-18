@@ -18,9 +18,9 @@ def start_preparing_data_collection_then_do_plan(
     eiger: EigerDetector,
     detector_motion: DetectorMotion,
     detector_distance_mm: float | None,
-    plan_to_run: Generator[Msg, None, None],
+    plan_to_run: Generator[Msg],
     group="ready_for_data_collection",
-) -> Generator[Msg, None, None]:
+) -> Generator[Msg]:
     """Starts preparing for the next data collection and then runs the
     given plan.
 

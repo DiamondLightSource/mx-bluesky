@@ -395,7 +395,7 @@ def eiger():
 
 
 @pytest.fixture
-def smargon() -> Generator[Smargon, None, None]:
+def smargon() -> Generator[Smargon]:
     smargon = i03.smargon.build(connect_immediately=True, mock=True)
     # Initial positions, needed for stub_offsets
     set_mock_value(smargon.stub_offsets.center_at_current_position.disp, 0)
@@ -852,7 +852,7 @@ async def panda():
     )
 
     with (
-        patch("dodal.plans.load_panda_yaml.retrieve_settings"),
+        patch("dodal.plans.load_panda_yaml.retrieve_snapshot"),
         patch("dodal.plans.load_panda_yaml.apply_panda_settings"),
     ):
         yield panda

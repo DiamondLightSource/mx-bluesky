@@ -183,8 +183,8 @@ def bluesky_context_with_stomp(run_engine: RunEngine):
     re_sub_id = context.run_engine.subscribe(fire_event)
     stomp_client.connect()
 
-    def send_message(event, correlation_id):
-        stomp_client.send(MessageTopic(name=BLUEAPI_EVENT_TOPIC), event, correlation_id)
+    def send_message(event):
+        stomp_client.send(MessageTopic(name=BLUEAPI_EVENT_TOPIC), event)
 
     publisher_sub_id = event_publisher.subscribe(send_message)
 
