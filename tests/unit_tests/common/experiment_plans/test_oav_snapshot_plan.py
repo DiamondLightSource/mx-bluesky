@@ -53,7 +53,7 @@ def oav_snapshot_composite(smargon, oav, aperture_scatterguard, backlight):
 
 
 @pytest.fixture(autouse=True)
-def fixed_datetime() -> Generator[str, None, None]:
+def fixed_datetime() -> Generator[str]:
     with patch(
         "mx_bluesky.common.experiment_plans.oav_snapshot_plan.datetime", spec=datetime
     ) as mock_datetime:

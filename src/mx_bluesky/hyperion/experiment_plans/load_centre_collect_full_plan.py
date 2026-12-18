@@ -166,9 +166,7 @@ def _x_coordinate(
 
 def rotation_scan_generator(
     is_alternating: bool,
-) -> Generator[
-    RotationScanPerSweep, tuple[RotationScanPerSweep, np.ndarray, int], None
-]:
+) -> Generator[RotationScanPerSweep, tuple[RotationScanPerSweep, np.ndarray, int]]:
     scan_template, location, sample_id = yield  # type: ignore
     next_rotation_direction = scan_template.rotation_direction
     while True:

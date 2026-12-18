@@ -24,7 +24,7 @@ then
 rm -rf .venv
 fi
 
-module load python/3.11 && module load uv
+module load python/3.13 && module load uv
 uv sync --editable --group dev --python $PYTHON_HOME
 source .venv/bin/activate
 pre-commit install
@@ -38,6 +38,6 @@ fi
 uv pip install -e ../dodal/
 
 # get dlstbx into our env
-ln -s /dls_sw/apps/dials/latest/latest/modules/dlstbx/src/dlstbx/ .venv/lib/python3.11/site-packages/dlstbx
+ln -s /dls_sw/apps/dials/latest/latest/modules/dlstbx/src/dlstbx/ .venv/lib/python3.13/site-packages/dlstbx
 
 pytest tests/unit_tests/

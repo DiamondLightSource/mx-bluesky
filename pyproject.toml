@@ -17,8 +17,6 @@ name = "mx-bluesky"
 classifiers = [
     "Development Status :: 3 - Alpha",
     "License :: OSI Approved :: Apache Software License",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
 ]
@@ -70,7 +68,7 @@ dependencies = [
 dynamic = ["version"]
 license.file = "LICENSE"
 readme = "README.rst"
-requires-python = ">=3.11"
+requires-python = ">=3.13"
 
 [dependency-groups]
 dev = [
@@ -164,8 +162,6 @@ filterwarnings = [
     "ignore:(.*)unclosed event loop(.*):ResourceWarning",
     # Ignore warning about deprecated throw() call https://github.com/bluesky/bluesky/issues/1817
     "ignore:.*signature of throw\\(\\) is deprecated.*:DeprecationWarning",
-    #Remove when we drop python 3.11
-    "ignore:.*__contains__ will no longer raise TypeError.*:DeprecationWarning",
     # epicscorelibs requires setuptools >= 70.1
     "ignore:.*The 'wheel' package is no longer the canonical location of the 'bdist_wheel' command.*:DeprecationWarning",
     # Ignore deprecation warnings about TriggerableCommand until https://github.com/bluesky/ophyd-async/issues/1292
@@ -335,6 +331,11 @@ lint.select = [
 lint.extend-ignore = [
     "E501", # Line too long
     "B008", # Allow inject("device")
+    # PEP 695 type parameter syntax, until the existing generics are converted in
+    # https://github.com/DiamondLightSource/mx-bluesky/issues/1845
+    "UP040",
+    "UP046",
+    "UP047",
 ]
 [tool.ruff.lint.per-file-ignores]
 # By default, private member access is allowed in tests

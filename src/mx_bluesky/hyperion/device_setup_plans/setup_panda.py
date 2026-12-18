@@ -1,5 +1,6 @@
 from datetime import datetime
 from enum import Enum
+from importlib.resources import as_file
 from pathlib import Path
 from typing import cast
 
@@ -147,11 +148,12 @@ def setup_panda_for_flyscan(
 
     yield from bps.stage(panda, group="panda-config")
 
-    yield from load_panda_from_yaml(
-        DeviceSettingsConstants.PANDA_FLYSCAN_SETTINGS_DIR,
-        DeviceSettingsConstants.PANDA_FLYSCAN_SETTINGS_FILENAME,
-        panda,
-    )
+    with as_file(DeviceSettingsConstants.PANDA_FLYSCAN_SETTINGS_DIR) as settings_dir:
+        yield from load_panda_from_yaml(
+            str(settings_dir),
+            DeviceSettingsConstants.PANDA_FLYSCAN_SETTINGS_FILENAME,
+            panda,
+        )
 
     initial_x = yield from bps.rd(smargon.x.user_readback)
     initial_y = yield from bps.rd(smargon.y.user_readback)

@@ -208,7 +208,7 @@ def test_no_prefix_raises_exception():
 
 
 @pytest.fixture
-def agamemnon_response(request) -> Generator[str, None, None]:
+def agamemnon_response(request) -> Generator[str]:
     with (
         patch("mx_bluesky.common.parameters.components.os", new=MagicMock()),
         patch(

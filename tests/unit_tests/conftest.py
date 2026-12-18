@@ -233,7 +233,7 @@ def create_gridscan_callbacks() -> tuple[
 
 
 @pytest.fixture(autouse=True)
-def mock_daq_config() -> Generator[PathToMockDataDict, None, None]:
+def mock_daq_config() -> Generator[PathToMockDataDict]:
     mutable_dict = {}
     mock_config_server = ConfigClient(MockServerResponse(mutable_dict))
     with (
@@ -312,7 +312,7 @@ def run_engine_with_subs(
     mock_subscriptions: tuple[
         GridscanNexusFileCallback | GridDetectAndScanISPyBCallback
     ],
-) -> Generator[ReWithSubs, Any, None]:
+) -> Generator[ReWithSubs, Any]:
     for cb in list(mock_subscriptions):
         run_engine.subscribe(cb)
     yield run_engine, mock_subscriptions

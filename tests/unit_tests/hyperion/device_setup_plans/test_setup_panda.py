@@ -1,4 +1,3 @@
-import os
 from datetime import datetime
 from pathlib import Path
 from unittest.mock import MagicMock, patch
@@ -277,11 +276,10 @@ def test_set_panda_directory_reports_failure_if_no_path_provider(
 
 
 def test_panda_settings_exist():
-    # Panda settings are found relative to the top of the repo so this should
-    # work in prod as well as test
-
-    panda_settings_location = Path(
-        DeviceSettingsConstants.PANDA_FLYSCAN_SETTINGS_DIR,
-        f"{DeviceSettingsConstants.PANDA_FLYSCAN_SETTINGS_FILENAME}.yaml",
+    # Panda settings are a package resource, so this should work in prod as well
+    # as test
+    settings_file = (
+        DeviceSettingsConstants.PANDA_FLYSCAN_SETTINGS_DIR
+        / f"{DeviceSettingsConstants.PANDA_FLYSCAN_SETTINGS_FILENAME}.yaml"
     )
-    assert os.path.exists(panda_settings_location)
+    assert settings_file.is_file()

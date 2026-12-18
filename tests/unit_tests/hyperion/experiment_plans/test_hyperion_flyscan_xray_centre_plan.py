@@ -285,7 +285,7 @@ class TestFlyscanXrayCentrePlan:
 
         mock_set_panda_directory.assert_called_with(tmp_path / "xraycentring/123456")
         mock_load_panda.assert_called_once_with(
-            DeviceSettingsConstants.PANDA_FLYSCAN_SETTINGS_DIR,
+            str(DeviceSettingsConstants.PANDA_FLYSCAN_SETTINGS_DIR),
             DeviceSettingsConstants.PANDA_FLYSCAN_SETTINGS_FILENAME,
             fgs_composite_with_panda_pcap.panda,
         )

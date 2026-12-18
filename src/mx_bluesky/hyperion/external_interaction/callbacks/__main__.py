@@ -245,7 +245,8 @@ class RemoteDispatcherContextMgr(DispatcherContextMgr):
     def __init__(self, callbacks: list[CallbackBase]):
         super().__init__()
 
-        self.proxy = Proxy(*CONST.CALLBACK_0MQ_PROXY_PORTS)
+        in_port, out_port = CONST.CALLBACK_0MQ_PROXY_PORTS
+        self.proxy = Proxy(("0.0.0.0", in_port), ("0.0.0.0", out_port))
         self.proxy_thread = Thread(
             target=self.proxy.start, daemon=True, name="0MQ Proxy"
         )
